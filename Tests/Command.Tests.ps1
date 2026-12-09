@@ -409,12 +409,12 @@ Describe "New-ParameterCollection" {
 		$parameter.DbType | Should-Be ([DbType]::AnsiString)
 	}
 
-	Context "AddParameter" {
+	Context "Add" {
 		It "should add a new parameter to the collection" {
 			$collection = New-SqlParameterCollection
 			$collection | Should-BeCollection -Count 0
 
-			$parameter = $collection.AddParameter("Name", "Value1")
+			$parameter = $collection.Add("Name", "Value1")
 			$collection | Should-BeCollection -Count 1
 			$parameter.Name | Should-BeString "@Name" -CaseSensitive
 			$parameter.Value | Should-BeString "Value1" -CaseSensitive
